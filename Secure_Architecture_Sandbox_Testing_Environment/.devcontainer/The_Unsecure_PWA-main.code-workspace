@@ -1,0 +1,34 @@
+{
+	"folders": [
+		{
+			"path": "../../The_Unsecure_PWA-main/The_Unsecure_PWA-main"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"extensions.ignoreRecommendations": true,
+		"terminal.integrated.defaultProfile.windows": "Git Bash",
+		"workbench.editorAssociations": {
+			"*.md": "vscode.markdown.preview.editor"
+		},
+		"workbench.colorTheme": "Default Dark+",
+		"workbench.iconTheme": "vscode-icons",
+		"github.copilot.enable": {
+			"python": false,
+			"html": false,
+			"css": false,
+			"SQL": false
+		},
+		"chat.agent.enabled": false,
+		"remote.portsAttributes": {
+			"5000": {
+				"label": "Flask Application",
+				"onAutoForward": "openPreview",
+				"protocol": "http",
+				"visibility": "public"
+			}
+		}
+	}
+}
