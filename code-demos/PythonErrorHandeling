@@ -1,0 +1,9 @@
+try:
+    if not data:
+        raise ValueError("Data required")
+except ValueError as e:
+    print(f"Error: {e}")
+    with open('error.log', 'a') as f:
+        f.write(f"{datetime.now()}: {e}\n")
+finally:
+    pass
