@@ -5,8 +5,6 @@ from hash import encode, check_password
 
 
 def insertUser(username, password, DoB):
-    # Security: Race Conditions - Database inserts can have race conditions in concurrent environments.
-    # Use transactions and unique constraints to prevent duplicate users or data corruption.
     con = sql.connect("database_files/database.db")
     cur = con.cursor()
 
@@ -38,8 +36,6 @@ def retrieveUsers(username, password):
         storedHash = storedHash.decode("utf-8", errors="ignore")
 
     # Plain text visitor log (as requested by project)
-    # Security: Race Conditions - File operations can have race conditions in multi-threaded apps.
-    # Use file locking or atomic operations to prevent concurrent access issues.
     with open("visitor_log.txt", "r") as file:
         number = int(file.read().strip())
         number += 1
