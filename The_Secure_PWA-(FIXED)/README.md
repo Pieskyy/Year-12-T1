@@ -72,12 +72,59 @@ python main.py
 
 Once deployed, the app can be accessed on either:
 
-- [http://localhost:5000](http://localhost:5000)
-- [http://127.0.0.1:5000](http://127.0.0.1:5000)
-- [http://{10.185.x.x}:5000](http://10.185.0.0:5000) where 10.185.x.x is the LAN IP address for the host
+- [http://localhost:5001](http://localhost:5001)
+- [http://127.0.0.1:5001](http://127.0.0.1:5001)
+- [http://{10.185.x.x}:5001](http://10.185.0.0:5001) where 10.185.x.x is the LAN IP address for the host
 
 > [!Tip]
-> Many of the resources in [.student_resources](.student_resources/) have been written assuming the student is running the app locally, so http://127.0.0.1:5000 has been used. If the teacher is hosting the app and students are black-box testing, then the HTML/JS in the examples will need changing to reference the remote URL.
+> Many of the resources in [.student_resources](.student_resources/) have been written assuming the student is running the app locally, so http://127.0.0.1:5001 has been used. If the teacher is hosting the app and students are black-box testing, then the HTML/JS in the examples will need changing to reference the remote URL.
+
+---
+
+## Recent Security Fixes
+
+During development and testing, several authentication and security issues were identified and resolved:
+
+### 1. 2FA Secret Persistence Issue
+**Problem**: QR codes for 2FA were generated anew on every login, causing authenticator apps to show invalid OTP errors.
+**Root Cause**: 2FA secrets were not stored in the database, only in session.
+**Fix**: 
+- Added `twofa_secret` column to users table.
+- Modified login flow to save 2FA secret when enabled.
+- Updated login to use stored secret for returning users.
+
+### 2. Password Validation Error
+**Problem**: Signup failed with "module 'user_management' has no attribute 'password_bytes'".
+**Root Cause**: Called non-existent function.
+**Fix**: 
+- Added `validate_password()` function with comprehensive checks (length, uppercase, lowercase, numbers, special chars).
+- Updated signup to use proper validation with descriptive error messages.
+
+### 3. Broken Login Flow
+**Problem**: Users couldn't login due to mandatory 2FA without setup option.
+**Root Cause**: Login always required 2FA, but no way to enable it for new users.
+**Fix**: 
+- Made 2FA optional: new users login directly, can enable 2FA from success page.
+- Existing 2FA users still required to verify OTP on login.
+
+### 4. Hard-coded Secret Key
+**Problem**: SECRET_KEY was hard-coded, posing security risk.
+**Root Cause**: No environment variable support.
+**Fix**: 
+- Added environment variable support for SECRET_KEY.
+- Auto-generates secure key if not provided.
+
+### 5. App Startup Issues
+**Problem**: App wouldn't run due to missing script guard.
+**Root Cause**: `app.run()` not in `if __name__ == "__main__":` block.
+**Fix**: Wrapped app startup in proper guard.
+
+### 6. Navigation and Logout Issues
+**Problem**: Links used query parameters, logout didn't clear session.
+**Root Cause**: Poor URL structure and missing logout route.
+**Fix**: 
+- Changed nav links to direct routes.
+- Added `/logout` route to clear session.
 
 ---
 

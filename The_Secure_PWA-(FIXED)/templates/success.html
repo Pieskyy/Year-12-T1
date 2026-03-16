@@ -1,5 +1,6 @@
 {% extends 'layout.html' %} {% block content %}
 <h1>Welcome {{ value }}!</h1>
+<p><a href="/setup_2fa">Enable 2FA</a></p>
 <form action="/success.html" method="post" class="box">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
 

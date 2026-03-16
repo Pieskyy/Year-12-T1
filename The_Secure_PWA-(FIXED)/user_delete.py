@@ -9,3 +9,4 @@ cur.execute("DELETE FROM users")
 
 con.commit()
 con.close()
+

@@ -31,11 +31,11 @@
             <img src="static\images\logo.svg" alt="The secure website logo." />
             <h1>The Secure PWA</h1>
             <ul class="topnav">
-                <li><a href="?url=/">Home</a></li>
-                <li><a href="?url=/signup.html">Signup</a></li>
-                {% if state %}
-                    <li><a href="?url=/success.html">Success</a></li>
-                    <li><a href="?url=/">Logout</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/signup.html">Signup</a></li>
+                {% if session.get('username') %}
+                    <li><a href="/success.html">Success</a></li>
+                    <li><a href="/logout">Logout</a></li>
                 {% endif %}
             </ul>
         </nav>
